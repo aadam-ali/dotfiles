@@ -8,6 +8,7 @@ user_local_bin_dir: "{{ user_home_dir }}/.local/bin"
 
 desktop_hosts:
   - ws01
+  - lt01
   - vm01
   - vm02
 is_desktop_host: "{{ ansible_facts.hostname | lower in desktop_hosts }}"

@@ -64,7 +64,7 @@ client.background       $bg
 #############
 
 # Default wallpaper
-output * bg `find "$HOME/Pictures/Wallpapers" -type f || echo 404 | shuf -n1` fill #2c3e4c
+output * bg `find "$HOME/Pictures/Wallpapers" -type f | shuf -n1` fill #2c3e4c
 
 output Virtual-1 {
   mode 1920x1080@60Hz
@@ -90,7 +90,7 @@ input type:keyboard {
   xkb_variant "mac"
 }
 
-input 1133:16505:Logitech_G_Pro {
+input type:pointer {
   accel_profile "flat"
   pointer_accel 0.0
 }
