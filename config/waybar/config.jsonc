@@ -11,9 +11,11 @@
     "modules-center": ["clock"],
     "modules-right": [
         "tray",
+        "custom/theme",
         "idle_inhibitor",
         "pulseaudio",
-        "network"
+        "network",
+        "battery"
     ],
     // Modules configuration
     "sway/workspaces": {
@@ -80,5 +82,28 @@
             "default": ["", "", ""]
         },
         "on-click": "pavucontrol"
+    },
+    "battery": {
+        "interval": 60,
+        "states": {
+          "warning": 30,
+          "critical": 15
+        },
+        "events": {
+          "on-discharging-warning": "notify-send -u normal 'Low Battery'",
+          "on-discharging-critical": "notify-send -u critical 'Very Low Battery'",
+          "on-charging-100": "notify-send -u normal 'Battery Full!'",
+          "on-discharging": "notify-send -u normal 'Power Switch' Discharging",
+          "on-charging": "notify-send -u normal 'Power Switch' Charging'"
+        },
+        "format": "[ {capacity}% {icon} ]",
+        "format-icons": {
+          "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+          "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        }
+    },
+    "custom/theme": {
+        "format": "<span color='#FFA500'> 󰽥 </span>",
+        "on-click": "~/Repos/aadam-ali/dotfiles/scripts/tm"
     }
 }

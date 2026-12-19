@@ -4,10 +4,11 @@ set -euo pipefail
 
 CHOICE="${1:-}"
 
-ALACRITTY_CONF="$XDG_CONFIG_HOME/alacritty/alacritty.toml"
-FOOT_CONF="$XDG_CONFIG_HOME/foot/foot.ini"
+CONFIG_DIR="$HOME/.config"
+ALACRITTY_CONF="$CONFIG_DIR/alacritty/alacritty.toml"
+FOOT_CONF="$CONFIG_DIR/foot/foot.ini"
 VIM_CONF="$HOME/.vimrc"
-NVIM_CONF="$XDG_CONFIG_HOME/nvim/lua/plugins/colorscheme.lua"
+NVIM_CONF="$CONFIG_DIR/nvim/lua/plugins/colorscheme.lua"
 
 if [[ "$CHOICE" =~ ^(d|da|dar|dark)$ ]]; then
   DESIRED_MODE="dark"
@@ -17,30 +18,24 @@ else
   DESIRED_MODE=$(echo -e "dark\nlight" | fzf)
 fi
 
-sed_vim_colorscheme() {
+function sed_vim_colorscheme() {
   sed -i "s/set bg=\([a-z]*\)/set bg=${1}/g" "$VIM_CONF"
 }
 
-sed_nvim_colorscheme() {
+function sed_nvim_colorscheme() {
   sed -i "s/vim\.opt\.background = \"\([a-z]*\)\"/vim\.opt\.background = \"${1}\"/g" "$NVIM_CONF"
 }
 
-sed_alacritty_colorscheme() {
+function sed_alacritty_colorscheme() {
   sed -i "s#\(themes/\).*\(\.toml\)#\1${1}\2#" "$ALACRITTY_CONF"
 }
 
-sed_foot_colorscheme() {
-  if [[ "$1" == "dark" ]]; then
-    dm=1
-  else
-    dm=2
-  fi
-
-  sed -i "s#\(initial-color-theme=\).*#\1${dm}#" "$FOOT_CONF"
+function sed_foot_colorscheme() {
+  sed -i "s#\(initial-color-theme=\).*#\1${1}#" "$FOOT_CONF"
 }
 
 # Modified from https://shapeshed.com/vim-tmux-alacritty-theme-switcher
-switch_vim_theme() {
+function switch_vim_theme() {
   tmux list-panes -a -F '#{pane_id} #{pane_current_command}' |
     grep vim | # this captures vim and nvim
     cut -d ' ' -f 1 |

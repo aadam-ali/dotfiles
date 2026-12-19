@@ -52,7 +52,7 @@ function setup_ansible() {
     python3 -m venv "${VENV}"
   fi
 
-  pip install --upgrade pip ansible==14.1.0
+  pip install --upgrade pip ansible==15.1.0
 }
 
 

@@ -1,8 +1,9 @@
 ---
 - name: Ensure Font Directory Exists
   ansible.builtin.file:
-    path: "{{ font_dir[os_name] }}"
+    path: "{{ font_dir[os_name] }}/{{ item.key }}"
     state: directory
+  loop: "{{ fonts | dict2items }}"
 
 - name: Install Fonts
   ansible.builtin.unarchive:

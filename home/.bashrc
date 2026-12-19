@@ -103,13 +103,14 @@ prompt() {
 
   changes="$(git status -su 2>/dev/null)"
   aws_role="${AWS_VAULT:-$AWS_PROFILE}"
+  user_at_host="$USER@$(hostname)"
   dir="${PWD/$HOME/\~}"
 
   if [[ "${branch}" ]]; then
     if [[ "${changes}" ]]; then
-      fbranch="(${br}${branch}${e})"
+      fbranch=" (${br}${branch}${e})"
     else
-      fbranch="(${bg}${branch}${e})"
+      fbranch=" (${bg}${branch}${e})"
     fi
   fi
 
@@ -117,12 +118,12 @@ prompt() {
   [[ -n "${aws_role}" ]] && aws_role_prompt="${fg} (${aws_role})${e}"
 
   wrap_length=$((COLUMNS / 3))
-  length="${venv}${aws_role}${dir}${branch} ~> "
+  length="${venv}${aws_role}${user_at_host}:${dir}${branch} ~> "
 
   if [[ ${#length} -lt ${wrap_length} ]]; then
-    PS1="${venv}${bb}${dir}${e}${fbranch}${aws_role_prompt} ${bfg}~>${e} "
+    PS1="${venv}${bg}${user_at_host}${e}::${bb}${dir}${e}${fbranch}${aws_role_prompt} ${bfg}~>${e} "
   else
-    PS1="${venv}${bb}${dir}${e}${fbranch}${aws_role_prompt}\n${bfg}~>${e} "
+    PS1="${venv}${bg}${user_at_host}${e}::${bb}${dir}${e}${fbranch}${aws_role_prompt}\n${bfg}~>${e} "
   fi
 }
 

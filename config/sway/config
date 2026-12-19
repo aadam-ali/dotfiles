@@ -81,6 +81,11 @@ output DP-2 {
   position -1080 -420
 }
 
+output eDP-1 {
+  mode 1920x1200@60Hz
+  scale 1.25
+}
+
 ############
 #  INPUTS  #
 ############
@@ -88,11 +93,18 @@ output DP-2 {
 input type:keyboard {
   xkb_layout "gb"
   xkb_variant "mac"
+
+  # Replace Caps Lock with Control
+  xkb_options ctrl:nocaps
 }
 
 input type:pointer {
   accel_profile "flat"
   pointer_accel 0.0
+}
+
+input type:touchpad {
+  natural_scroll enabled
 }
 
 ###############
